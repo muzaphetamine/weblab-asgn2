@@ -1,0 +1,168 @@
+/* ===== GENERAL RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ===== RAILWAY BACKGROUND ===== */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    background-image: url("images/background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* ===== TRAIN VIEWPORT ===== */
+
+.train-window {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* ===== TRAIN SLIDER ===== */
+
+.train-slider {
+    display: flex;
+    position: absolute;
+    bottom: 18%;
+    left: 0;
+
+    height: 377px;
+    width: 100%;
+
+    transition: transform 0.8s ease-in-out;
+}
+
+
+/* ===== INDIVIDUAL SLIDES ===== */
+
+.train-slide {
+    flex: 0 0 100%;
+    height: 100%;
+
+    background-size: auto 100%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+
+/* ===== SIGNAL BUTTONS ===== */
+
+.signal {
+    position: absolute;
+    top: 5%;
+
+    width: 48px;
+    height: 105px;
+
+    background: #090a0c;
+    border: 3px solid #383b40;
+    border-radius: 13px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+    padding: 5px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.signal-left {
+    left: 4.35%;
+}
+
+.signal-right {
+    right: 4.35%;
+}
+
+
+/* ===== SIGNAL LIGHTS ===== */
+
+.signal-light {
+    width: 31px;
+    height: 31px;
+
+    border-radius: 50%;
+    background: #17191c;
+
+    box-shadow: inset 0 2px 5px #000;
+
+    transition: 0.25s ease;
+}
+
+
+/* Default red light */
+
+.red-light {
+    background: #e52b2b;
+
+    box-shadow:
+        0 0 10px rgba(255, 0, 0, 0.45),
+        inset 0 0 5px rgba(255, 255, 255, 0.25);
+}
+
+
+/* Active green light */
+
+.signal.active .red-light {
+    background: #17191c;
+    box-shadow: inset 0 2px 5px #000;
+}
+
+.signal.active .green-light {
+    background: #20df50;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 70, 0.55),
+        inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+
+@media (max-width: 768px) {
+
+    .signal {
+        width: 42px;
+        height: 92px;
+    }
+
+    .signal-light {
+        width: 26px;
+        height: 26px;
+    }
+
+    .signal-left {
+        left: 2%;
+    }
+
+    .signal-right {
+        right: 2%;
+    }
+
+}
